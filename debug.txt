@@ -1,0 +1,557 @@
+el problema principal viene aquí: Si alineación > 10° → recalcular bbox orientada al plano 🔄 La bbox recalculada usa PCA 2D sobre proyecciones al plano Cuando se recalcula la bbox, se orienta bien, pero algunos puntos quedan fuera de la nueva bbox. por qué está pasando esto? Cómo se puede solucionar? Te adjunto los resultados del procesamiento: ✓ Familia 4 seleccionada ✓ Ejemplares en esta familia: [0, 1, 2, 3, 4, 6]
+
+============================================================ PROCESAMIENTO DE EJEMPLARES - V2 FINAL (Recálculo si alineación > 10°)
+============================================================ EJEMPLAR 0
+Puntos originales: 36739 Puntos tras limpieza: 36738 (eliminados: 1)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (-0.497, -0.868, 0.021) - Eigenvalues: [0.3633, 0.0141, 0.0118] - Ratio varianza (max/min): 30.9x - Todos los 36738 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 0.9377 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 21741 puntos (59.2%) - Lado negativo (interior/torre): 14997 puntos (40.8%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 107516.45 puntos/m³
+- Umbral (30%): 32254.94 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.175 m
+  - Densidad en corte: 16934.75 puntos/m³
+✓ Usando corte por caída de densidad: -0.175 m
+Separación antena/soporte:
+- Puntos antena: 33922 (92.3%)
+- Puntos soporte: 2816 (7.7%)
+✓ Usando 33922 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.703, -0.711, 0.004)
+- Eigenvalues: [0.3851, 0.0149, 0.0056]
+- Ratio varianza (max/min): 68.6x
+- Todos los 33922 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 0.9422 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.075 m
+- Densidad máxima: 235713.92 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [0.045, 0.105] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 12854 (37.9%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.746, -0.666, -0.008)
+- Eigenvalues: [0.3416, 0.0095, 0.0002]
+- Ratio varianza (max/min): 2216.1x
+- Todos los 12854 puntos usados en PCA
+- Diferencia angular intermedio→final: 3.68°
+✓ Buena convergencia (< 5°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 33922 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.075 m
+Ventana del pico: ±0.03 m
+Plano final: 12854 puntos del pico
+Convergencia: 3.68°
+Mejora total (inicial→final): 18.56° ⚠️ Gran mejora (18.56°)
+Plano inicial estaba muy afectado por soportes
+El proceso iterativo ha corregido la orientación
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.332318 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.341 × 0.456 × 2.138 m - Volumen: 0.332318 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: +X (12984 puntos, alineación: 18.4°) ✓ Cara validada con plano de referencia (alineación < 20°) ⚠️ Alineación insuficiente (18.40°) 🔄 Recalculando bbox orientada al plano de cara exterior...
+
+[DEBUG] Inicio cálculo bbox orientada al plano
+- N puntos: 33922
+- Eje Z (normal plano): (-0.7462, -0.6656, -0.0084)
+- Distancias al plano: [-0.2358, 0.1294]
+- Base temporal U: (-0.6656, 0.7463, 0.0000)
+- Base temporal V: (0.0062, 0.0056, -1.0000)
+- Coords 2D rango U: [-0.1935, 0.2949]
+- Coords 2D rango V: [-0.8926, 1.2453]
+- PCA 2D eigenvalues: [0.3850, 0.0148]
+- PCA 2D eigenvector 0: (0.0103, -0.9999)
+- PCA 2D eigenvector 1: (-0.9999, -0.0103)
+- Eje X final: (-0.0131, 0.0021, 0.9999)
+- Eje Y final: (-0.6655, 0.7463, -0.0103)
+- Eje Z final: (-0.7462, -0.6656, -0.0084)
+- Ortogonalidad: dot(X,Y)=0.000000, dot(X,Z)=0.000000, dot(Y,Z)=0.000000
+✓ Ejes ortogonales
+- Rango X local: [-1.2450, 0.8934]
+- Rango Y local: [-0.1925, 0.2883]
+- Rango Z local: [-0.2358, 0.1294]
+- Dimensiones: 2.138 × 0.481 × 0.365 m
+Bbox orientada al plano:
+- Dimensiones: 2.138 × 0.481 × 0.365 m
+- Volumen: 0.375497 m³
+- Puntos fuera: 0
+✓ Todos los puntos contenidos
+- Cambio en volumen: +13.0%
+Filtrado: 4 caras laterales de 6 totales Cara por distancia: +Z (21617 puntos, alineación: 0.0°) ✓ Cara validada con plano de referencia (alineación < 20°) Vector normal final: (-0.746, -0.666, -0.008)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (-0.746, -0.666, -0.008) - Normal plano final: (-0.746, -0.666, -0.008) - Alineación final: 0.00° ✓ Bbox recalculada y alineada con plano de cara exterior ✓ Excelente alineación (< 5°)
+
+============================================================ EJEMPLAR 1
+Puntos originales: 39401 Puntos tras limpieza: 39401 (eliminados: 0)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (-0.668, 0.744, 0.021) - Eigenvalues: [0.3681, 0.0245, 0.0092] - Ratio varianza (max/min): 40.2x - Todos los 39401 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 1.1217 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 21972 puntos (55.8%) - Lado negativo (interior/torre): 17429 puntos (44.2%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 126980.18 puntos/m³
+- Umbral (30%): 38094.05 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.125 m
+  - Densidad en corte: 16795.19 puntos/m³
+✓ Usando corte por caída de densidad: -0.125 m
+Separación antena/soporte:
+- Puntos antena: 36219 (91.9%)
+- Puntos soporte: 3182 (8.1%)
+✓ Usando 36219 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.671, 0.741, 0.004)
+- Eigenvalues: [0.3779, 0.0265, 0.0042]
+- Ratio varianza (max/min): 89.1x
+- Todos los 36219 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 1.1223 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.075 m
+- Densidad máxima: 212200.29 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [0.045, 0.105] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 13379 (36.9%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.662, 0.749, 0.001)
+- Eigenvalues: [0.3969, 0.0221, 0.0001]
+- Ratio varianza (max/min): 2736.9x
+- Todos los 13379 puntos usados en PCA
+- Diferencia angular intermedio→final: 0.70°
+✓ Excelente convergencia (< 2°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 36219 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.075 m
+Ventana del pico: ±0.03 m
+Plano final: 13379 puntos del pico
+Convergencia: 0.70°
+Mejora total (inicial→final): 1.21° ✓ Plano inicial ya era bueno (1.21°)
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.334488 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.277 × 0.570 × 2.121 m - Volumen: 0.334488 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: -X (18156 puntos, alineación: 3.5°) ✓ Cara validada con plano de referencia (alineación < 20°) ✓ Alineación suficiente (3.47° < 10°) Vector normal final: (-0.707, 0.708, 0.001)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (-0.707, 0.708, 0.001) - Normal plano final: (-0.662, 0.749, 0.001) - Alineación final: 3.47° ✓ Excelente alineación (< 5°)
+
+============================================================ EJEMPLAR 2
+Puntos originales: 20314 Puntos tras limpieza: 20314 (eliminados: 0)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (-0.648, -0.762, 0.014) - Eigenvalues: [0.3894, 0.0235, 0.0048] - Ratio varianza (max/min): 81.9x - Todos los 20314 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 1.0467 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 13365 puntos (65.8%) - Lado negativo (interior/torre): 6949 puntos (34.2%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 52488.75 puntos/m³
+- Umbral (30%): 15746.62 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.175 m
+  - Densidad en corte: 1490.40 puntos/m³
+✓ Usando corte por caída de densidad: -0.175 m
+Separación antena/soporte:
+- Puntos antena: 19875 (97.8%)
+- Puntos soporte: 439 (2.2%)
+✓ Usando 19875 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.652, -0.758, 0.010)
+- Eigenvalues: [0.3964, 0.0240, 0.0030]
+- Ratio varianza (max/min): 132.0x
+- Todos los 19875 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 1.0469 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.025 m
+- Densidad máxima: 187521.35 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [-0.005, 0.055] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 10950 (55.1%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.684, -0.730, 0.004)
+- Eigenvalues: [0.3663, 0.0185, 0.0002]
+- Ratio varianza (max/min): 1975.8x
+- Todos los 10950 puntos usados en PCA
+- Diferencia angular intermedio→final: 2.46°
+✓ Buena convergencia (< 5°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 19875 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.025 m
+Ventana del pico: ±0.03 m
+Plano final: 10950 puntos del pico
+Convergencia: 2.46°
+Mejora total (inicial→final): 2.83° ✓ Plano inicial ya era bueno (2.83°)
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.320383 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.286 × 0.526 × 2.127 m - Volumen: 0.320383 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: +X (13365 puntos, alineación: 4.2°) ✓ Cara validada con plano de referencia (alineación < 20°) ✓ Alineación suficiente (4.23° < 10°) Vector normal final: (-0.628, -0.778, -0.001)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (-0.628, -0.778, -0.001) - Normal plano final: (-0.684, -0.730, 0.004) - Alineación final: 4.23° ✓ Excelente alineación (< 5°)
+
+============================================================ EJEMPLAR 3
+Puntos originales: 30643 Puntos tras limpieza: 30643 (eliminados: 0)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (-0.596, 0.802, 0.023) - Eigenvalues: [0.3786, 0.0161, 0.0078] - Ratio varianza (max/min): 48.4x - Todos los 30643 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 0.8787 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 16247 puntos (53.0%) - Lado negativo (interior/torre): 14396 puntos (47.0%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 154880.12 puntos/m³
+- Umbral (30%): 46464.03 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.125 m
+  - Densidad en corte: 31772.61 puntos/m³
+✓ Usando corte por caída de densidad: -0.125 m
+Separación antena/soporte:
+- Puntos antena: 28827 (94.1%)
+- Puntos soporte: 1816 (5.9%)
+✓ Usando 28827 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.615, 0.789, 0.019)
+- Eigenvalues: [0.3934, 0.0170, 0.0051]
+- Ratio varianza (max/min): 77.2x
+- Todos los 28827 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 0.8711 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.075 m
+- Densidad máxima: 217451.37 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [0.045, 0.105] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 10509 (36.5%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (-0.626, 0.780, 0.009)
+- Eigenvalues: [0.3541, 0.0117, 0.0002]
+- Ratio varianza (max/min): 1864.4x
+- Todos los 10509 puntos usados en PCA
+- Diferencia angular intermedio→final: 1.00°
+✓ Excelente convergencia (< 2°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 28827 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.075 m
+Ventana del pico: ±0.03 m
+Plano final: 10509 puntos del pico
+Convergencia: 1.00°
+Mejora total (inicial→final): 2.29° ✓ Plano inicial ya era bueno (2.29°)
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.249492 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.273 × 0.420 × 2.176 m - Volumen: 0.249492 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: +X (12998 puntos, alineación: 0.7°) ✓ Cara validada con plano de referencia (alineación < 20°) ✓ Alineación suficiente (0.71° < 10°) Vector normal final: (-0.626, 0.780, -0.003)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (-0.626, 0.780, -0.003) - Normal plano final: (-0.626, 0.780, 0.009) - Alineación final: 0.71° ✓ Excelente alineación (< 5°)
+
+============================================================ EJEMPLAR 4
+Puntos originales: 33265 Puntos tras limpieza: 33265 (eliminados: 0)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (0.933, 0.360, 0.024) - Eigenvalues: [0.3875, 0.0138, 0.0129] - Ratio varianza (max/min): 30.0x - Todos los 33265 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 0.9535 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 18649 puntos (56.1%) - Lado negativo (interior/torre): 14616 puntos (43.9%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 100577.36 puntos/m³
+- Umbral (30%): 30173.21 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.175 m
+  - Densidad en corte: 13613.08 puntos/m³
+✓ Usando corte por caída de densidad: -0.175 m
+Separación antena/soporte:
+- Puntos antena: 30572 (91.9%)
+- Puntos soporte: 2693 (8.1%)
+✓ Usando 30572 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (0.792, 0.611, 0.008)
+- Eigenvalues: [0.3968, 0.0148, 0.0064]
+- Ratio varianza (max/min): 62.1x
+- Todos los 30572 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 0.9511 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.075 m
+- Densidad máxima: 249321.09 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [0.045, 0.105] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 12741 (41.7%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (0.779, 0.627, 0.004)
+- Eigenvalues: [0.3746, 0.0114, 0.0002]
+- Ratio varianza (max/min): 2115.2x
+- Todos los 12741 puntos usados en PCA
+- Diferencia angular intermedio→final: 1.20°
+✓ Excelente convergencia (< 2°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 30572 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.075 m
+Ventana del pico: ±0.03 m
+Plano final: 12741 puntos del pico
+Convergencia: 1.20°
+Mejora total (inicial→final): 17.78° ⚠️ Gran mejora (17.78°)
+Plano inicial estaba muy afectado por soportes
+El proceso iterativo ha corregido la orientación
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.359777 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.363 × 0.456 × 2.172 m - Volumen: 0.359777 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: -X (8572 puntos, alineación: 29.7°) ⚠️ Alineación pobre (29.7°), buscando mejor cara... ✓ Cara seleccionada (por plano): -X (alineación: 29.7°) ⚠️ Alineación insuficiente (29.69°) 🔄 Recalculando bbox orientada al plano de cara exterior...
+
+[DEBUG] Inicio cálculo bbox orientada al plano
+- N puntos: 30572
+- Eje Z (normal plano): (0.7789, 0.6271, 0.0044)
+- Distancias al plano: [-0.2230, 0.1725]
+- Base temporal U: (0.6271, -0.7789, 0.0000)
+- Base temporal V: (0.0034, 0.0027, -1.0000)
+- Coords 2D rango U: [-0.2528, 0.2139]
+- Coords 2D rango V: [-0.9477, 1.2163]
+- PCA 2D eigenvalues: [0.3968, 0.0148]
+- PCA 2D eigenvector 0: (-0.0012, -1.0000)
+- PCA 2D eigenvector 1: (-1.0000, 0.0012)
+- Eje X final: (-0.0041, -0.0018, 1.0000)
+- Eje Y final: (0.6271, -0.7789, 0.0012)
+- Eje Z final: (0.7789, 0.6271, 0.0044)
+- Ortogonalidad: dot(X,Y)=0.000000, dot(X,Z)=0.000000, dot(Y,Z)=0.000000
+✓ Ejes ortogonales
+- Rango X local: [-1.2164, 0.9480]
+- Rango Y local: [-0.2524, 0.2126]
+- Rango Z local: [-0.2230, 0.1725]
+- Dimensiones: 2.164 × 0.465 × 0.395 m
+Bbox orientada al plano:
+- Dimensiones: 2.164 × 0.465 × 0.395 m
+- Volumen: 0.398038 m³
+- Puntos fuera: 0
+✓ Todos los puntos contenidos
+- Cambio en volumen: +10.6%
+Filtrado: 4 caras laterales de 6 totales Cara por distancia: +Z (12921 puntos, alineación: 0.0°) ✓ Cara validada con plano de referencia (alineación < 20°) Vector normal final: (0.779, 0.627, 0.004)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (0.779, 0.627, 0.004) - Normal plano final: (0.779, 0.627, 0.004) - Alineación final: 0.00° ✓ Bbox recalculada y alineada con plano de cara exterior ✓ Excelente alineación (< 5°)
+
+============================================================ EJEMPLAR 6
+Puntos originales: 18166 Puntos tras limpieza: 18166 (eliminados: 0)
+
+[PASO 1] Ajuste de plano a superficie frontal: Plano de mejor ajuste (PCA): - Normal: (0.998, 0.058, 0.020) - Eigenvalues: [0.4027, 0.0272, 0.0034] - Ratio varianza (max/min): 117.6x - Todos los 18166 puntos usados en PCA
+
+[PASO 2] Análisis de densidad perpendicular: Análisis de densidad: - Área transversal estimada: 1.0269 m² - Ancho ventana: 5.0 cm - Número de ventanas: 20 - Rango analizado: [-0.50, 0.50] m
+
+[PASO 3] Separación antena/soporte: Distribución de puntos: - Lado positivo (exterior): 11207 puntos (61.7%) - Lado negativo (interior/torre): 6959 puntos (38.3%) Buscando soportes en lado: negativo Buscando soportes en lado negativo
+
+[Método 1] Detección por caída de densidad:
+Análisis de caída de densidad en lado negativo:
+- Densidad máxima: 52762.00 puntos/m³
+- Umbral (30%): 15828.60 puntos/m³
+✓ Caída de densidad detectada:
+  - Distancia al plano: -0.175 m
+  - Densidad en corte: 58.43 puntos/m³
+✓ Usando corte por caída de densidad: -0.175 m
+Separación antena/soporte:
+- Puntos antena: 18165 (100.0%)
+- Puntos soporte: 1 (0.0%)
+✓ Usando 18165 puntos para calcular bbox final
+
+[VERIFICACIÓN V2] Plano final de cara exterior (proceso iterativo):
+Proceso iterativo para plano de cara exterior:
+────────────────────────────────────────────────
+
+[PASO INTERMEDIO] Plano con todos los puntos limpios:
+Plano de mejor ajuste (PCA):
+- Normal: (0.998, 0.058, 0.020)
+- Eigenvalues: [0.4027, 0.0272, 0.0034]
+- Ratio varianza (max/min): 117.6x
+- Todos los 18165 puntos usados en PCA
+
+[PASO 2] Análisis de densidad respecto a plano intermedio:
+Análisis de densidad:
+- Área transversal estimada: 1.0269 m²
+- Ancho ventana: 5.0 cm
+- Número de ventanas: 20
+- Rango analizado: [-0.50, 0.50] m
+
+[PICO DETECTADO]:
+- Distancia al plano intermedio: 0.025 m
+- Densidad máxima: 149404.90 puntos/m³
+
+[VENTANA DEL PICO]:
+- Rango: [-0.005, 0.055] m
+- Ancho total: 6.0 cm (±3.0 cm)
+- Puntos en ventana: 8927 (49.1%)
+
+[PLANO FINAL] Ajuste con puntos del pico:
+Plano de mejor ajuste (PCA):
+- Normal: (0.998, 0.064, 0.022)
+- Eigenvalues: [0.3603, 0.0226, 0.0003]
+- Ratio varianza (max/min): 1423.9x
+- Todos los 8927 puntos usados en PCA
+- Diferencia angular intermedio→final: 0.39°
+✓ Excelente convergencia (< 2°)
+[RESUMEN DEL PROCESO]:
+
+Plano inicial: usado para separar antena/soporte
+Plano intermedio: 18165 puntos sin soportes
+Análisis de densidad: respecto a plano intermedio
+Pico encontrado a: 0.025 m
+Ventana del pico: ±0.03 m
+Plano final: 8927 puntos del pico
+Convergencia: 0.39°
+Mejora total (inicial→final): 0.39° ✓ Plano inicial ya era bueno (0.39°)
+[PASO 4] Cálculo de Bounding Box (método: trimesh): Trimesh OBB: volumen = 0.269887 m³, puntos fuera = 0
+
+Bounding Box final (trimesh): - Dimensiones: 0.255 × 0.508 × 2.086 m - Volumen: 0.269887 m³ - Puntos fuera: 0
+
+[PASO 5] Identificación de cara exterior: Filtrado: 4 caras laterales de 6 totales Cara por distancia: +X (11589 puntos, alineación: 2.9°) ✓ Cara validada con plano de referencia (alineación < 20°) ✓ Alineación suficiente (2.89° < 10°) Vector normal final: (1.000, 0.019, -0.001)
+
+[VALIDACIÓN FINAL] Alineación bbox con plano de cara exterior: - Normal cara seleccionada: (1.000, 0.019, -0.001) - Normal plano final: (0.998, 0.064, 0.022) - Alineación final: 2.89° ✓ Excelente alineación (< 5°)
+
+============================================================ PROCESAMIENTO COMPLETADO
+✓ 6 ejemplares procesados
+
+RESUMEN DE VALIDACIÓN Y USO DEL PLANO FINAL
+Método de bbox: trimesh (volumen mínimo inicial) Plano final: Cara exterior (proceso iterativo ±3cm) Umbral de recálculo: Alineación > 10°
+
+🎯 Ejemplar 0: ✓ Excelente alineación (0.0°) [Bbox recalculada] 🎯 Ejemplar 1: ✓ Excelente alineación (3.5°) 🎯 Ejemplar 2: ✓ Excelente alineación (4.2°) 🎯 Ejemplar 3: ✓ Excelente alineación (0.7°) 🎯 Ejemplar 4: ✓ Excelente alineación (0.0°) [Bbox recalculada] 🎯 Ejemplar 6: ✓ Excelente alineación (2.9°)
+
+🔄 2 bbox(s) recalculada(s) con alineación al plano: [0, 4]
+
+ℹ️ El plano final SE USA para: 1. Validar alineación de la cara exterior 2. Si alineación > 10°: RECALCULAR bbox alineada al plano 3. Garantizar que la cara exterior está correctamente orientada
+============================================================ EXPORTANDO RESULTADOS A EXCEL (FORMATO DYNAMO)
+✓ Excel exportado: Familia_4_Resultados_V2.xlsx
+
+Formato: Compatible con nodo Dynamo
+Hoja 'Resumen': 6 ejemplares
+Hoja 'Vertices_BB': 48 vértices
+Hoja 'Caras_Exteriores': 6 caras
+Hoja 'Vertices_Cara_Exterior': 24 vértices
+============================================================ VISUALIZACIONES DE DEBUG - ANÁLISIS ANTENA/SOPORTE
+✓ Visualización de separación antena/soporte completada
+
+✓ Visualización de densidad vs distancia completada
+
+============================================================ GENERANDO VISUALIZACIÓN EN PLANTA - VISTA GENERAL
+NOTA: El Bounding Box es un PARALELEPÍPEDO 3D orientado (OBB) calculado con método: trimesh
+
+ALGORITMO MEJORADO de identificación de cara exterior:
+
+Se filtran las caras LATERALES (excluir superior/inferior con |normal.z| > 0.7)
+Se ordenan por distancia al punto del eje (0, 0, z_centro)
+Se toman las 2 caras más alejadas
+Se cuentan los puntos de la nube cercanos a cada cara (< 10cm)
+Se elige la cara con MÁS PUNTOS cercanos
+El vector normal apunta desde el centro de esa cara hacia fuera
+La vista en planta muestra:
+
+Aristas de la base (línea sólida)
+Aristas del techo (línea discontinua)
+Aristas verticales (línea punteada)
+Cara exterior en ROJO (la más alejada con más puntos)
+Punto del eje de referencia en NARANJA (0, 0, z_centro)
+Vector naranja: dirección desde punto eje → centro cara
+Vector rojo: normal perpendicular a la cara exterior Subo al repositorio imágenes del procesamiento. los ejemplares 0 y 4, que se recalcula la bbox, queda bien orientada, pero hay puntos que quedan fuera de la nueva bbox. También es extraño que en las vistas en planta, estos ejemplares aparezcan más equeños, cuando tienen un ancho similar al resto.
